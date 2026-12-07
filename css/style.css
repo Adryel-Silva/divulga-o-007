@@ -28,18 +28,11 @@ body {
     min-height: 100vh;
     padding: 1px;
 }
-.page > * {
-    padding: 1px;
-    border-radius: 12px;
-    border: 1px solid rgba(180, 154, 98, 1);
-}
-
 header {
     align-items: center;
     display: flex;
     justify-content: center;
     grid-area: header;
-    background-color: var(--cor-quaternaria);
     color: var(--cor-primaria);
 }
 
@@ -67,7 +60,6 @@ footer {
     color: #E8E0D0;
     overflow: hidden;
     border-radius: 8px;
-    border: 2px solid #A12828;
 }
 
 /* Carimbo */
@@ -91,6 +83,74 @@ footer {
     font-family: monospace;
     margin: 10px 0;
 }
+
+.logo-system {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Área de rotação */
+
+.scanner {
+    width: 120px;
+    height: 120px;
+    border: 1px solid #B99A56;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    animation: rotate 12s linear infinite;
+}
+
+/* Círculo externo */
+
+.scanner::before {
+    content: "";
+    position: absolute;
+
+    width: 140px;
+    height: 140px;
+
+    border: 1px dashed #4B9B7D;
+    border-radius: 50%;
+}
+
+/* Logo */
+
+.logo-container img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+
+    filter: drop-shadow(0 0 8px #4B9B7D);
+}
+
+/* Rotação */
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.logo-system p {
+    color: #B99A56;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
 
 @keyframes stampIn {
     to {

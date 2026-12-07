@@ -48,6 +48,9 @@ document.addEventListener("DOMContentLoaded", () => {
             await wait(300);
         }
     }
+    const logo = document.querySelector(".logo-system");
+
+logo.classList.add("active");
 
     // Inicia a animação
     startDossier();
