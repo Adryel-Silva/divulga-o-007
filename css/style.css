@@ -3,13 +3,15 @@
     margin: 0;
     box-sizing: border-box;
 }
-:root{
+
+:root {
     --cor-fundo: rgba(16, 21, 18, 1);
     --cor-primaria: rgba(180, 154, 98, 1);
     --cor-segunda: rgba(23, 61, 50, 1);
     --cor-terciaria: rgba(230, 224, 210, 1);
     --cor-quaternaria: rgba(52, 58, 54, 1);
 }
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
@@ -28,12 +30,19 @@ body {
     min-height: 100vh;
     padding: 1px;
 }
+
 header {
     align-items: center;
     display: flex;
     justify-content: center;
     grid-area: header;
     color: var(--cor-primaria);
+}
+header img {
+    width: 50px;
+    height: auto;
+    object-fit: contain;
+    margin-right: 10px;
 }
 
 nav {
@@ -48,7 +57,81 @@ main {
     display: flex;
     justify-content: center;
 }
+main {
+    grid-area: main;
+    background-image: url(../assets/robert-pattinson-james-bond.gif);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+main::before,
+main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url(../assets/robert-pattinson-james-bond.gif);
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: screen;
+}
+
+main::before {
+    filter: hue-rotate(140deg) saturate(3);
+    animation: glitch-cyan 2.4s steps(1, end) infinite;
+}
+
+main::after {
+    filter: hue-rotate(280deg) saturate(3);
+    animation: glitch-red 3s steps(1, end) infinite;
+}
+
+@keyframes glitch-cyan {
+    0%, 88%, 92%, 100% {
+        clip-path: inset(0);
+        transform: translateX(0);
+    }
+    89% {
+        clip-path: inset(18% 0 68% 0);
+        transform: translateX(-8px);
+    }
+    91% {
+        clip-path: inset(62% 0 20% 0);
+        transform: translateX(6px);
+    }
+}
+
+@keyframes glitch-red {
+    0%, 90%, 94%, 100% {
+        clip-path: inset(0);
+        transform: translateX(0);
+    }
+    91% {
+        clip-path: inset(42% 0 40% 0);
+        transform: translateX(7px);
+    }
+    93% {
+        clip-path: inset(76% 0 8% 0);
+        transform: translateX(-5px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main::before,
+    main::after {
+        animation: none;
+    }
+}
+
 footer {
+    display:none;
     grid-area: foot;
     background-color: var(--cor-quaternaria);
 }
@@ -56,10 +139,12 @@ footer {
 .dossier {
     position: relative;
     padding: 20px;
-    background: #123D32;
+    background: var(--cor-quaternaria);
     color: #E8E0D0;
     overflow: hidden;
     border-radius: 8px;
+    box-sizing: border-box;
+    border: 2px solid var(--cor-primaria);
 }
 
 /* Carimbo */
@@ -78,6 +163,7 @@ footer {
 .stamp.show {
     animation: stampIn 0.4s ease forwards;
 }
+
 .agent-info li {
     visibility: hidden;
     font-family: monospace;
@@ -114,10 +200,8 @@ footer {
 .scanner::before {
     content: "";
     position: absolute;
-
     width: 140px;
     height: 140px;
-
     border: 1px dashed #4B9B7D;
     border-radius: 50%;
 }
