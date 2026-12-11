@@ -146,9 +146,40 @@ footer {
     box-sizing: border-box;
     border: 2px solid var(--cor-primaria);
 }
+/* Texto iniciar missão */
+.mission-info {
+    position: relative;
+    padding: 20px;
+    background: var(--cor-quaternaria);
+    font-family: monospace;
+    color: #E8E0D0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-sizing: border-box;
+    border: 2px solid var(--cor-primaria);
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+/* Subtitulo */
+
+.mission-info h2 {
+    font-family: monospace;
+    color: var(--cor-primaria);
+    margin-bottom: 12px;
+}
+.start-mission{
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    border: none;
+    padding: 8px 16px;
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
 
 /* Carimbo */
-
 .stamp {
     display: inline-block;
     border: 3px solid #A12828;
