@@ -172,10 +172,14 @@ footer {
     background-color: var(--cor-primaria);
     color: var(--cor-fundo);
     border: none;
+    display: flex;
+    align-items: center;
     padding: 8px 16px;
+    text-decoration: none;
     font-family: monospace;
     font-weight: bold;
     cursor: pointer;
+    justify-self: center;
     transition: background-color 0.3s ease;
 }
 

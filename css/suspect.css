@@ -1,0 +1,32 @@
+
+:root {
+    --cor-fundo: rgba(16, 21, 18, 1);
+    --cor-primaria: rgba(180, 154, 98, 1);
+    --cor-segunda: rgba(23, 61, 50, 1);
+    --cor-terciaria: rgba(230, 224, 210, 1);
+    --cor-quaternaria: rgba(52, 58, 54, 1);
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Courier New', monospace;
+    background-color: var(--cor-segunda);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.suspeito {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 450px;
+    height: 1000px;
+    background-color: blue;
+}
+.foto{
+    width: auto;
+    height: 320px;
+}
